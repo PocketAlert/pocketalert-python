@@ -1,0 +1,99 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pocketalert"
+dynamic = ["version"]
+description = "Official Python SDK for the Pocket Alert push-notification API"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Pocket Alert", email = "info@pocketalert.app" }]
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.25,<1"]
+keywords = ["pocketalert", "push", "notifications", "alerts", "sdk", "api"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://pocketalert.app"
+Documentation = "https://info.pocketalert.app/"
+Repository = "https://github.com/PocketAlert/pocketalert-python"
+Changelog = "https://github.com/PocketAlert/pocketalert-python/blob/main/CHANGELOG.md"
+Issues = "https://github.com/PocketAlert/pocketalert-python/issues"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11",
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "respx>=0.21",
+    "ruff>=0.6",
+]
+
+[tool.hatch.version]
+path = "src/pocketalert/_version.py"
+
+# Twine (and therefore PyPI trusted publishing) does not accept metadata 2.5 yet.
+[tool.hatch.build.targets.wheel]
+packages = ["src/pocketalert"]
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.sdist]
+core-metadata-version = "2.4"
+include = [
+    "src",
+    "tests",
+    "spec",
+    "scripts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra"
+
+[tool.mypy]
+strict = true
+python_version = "3.10"
+files = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "W",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "C4",
+    "SIM",
+    "PT",
+    "RUF",
+    "ASYNC",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pocketalert"]
