@@ -11,6 +11,7 @@ import respx
 
 from pocketalert import (
     Action,
+    AsyncPocketAlert,
     Message,
     MessageStat,
     MessageUsage,
@@ -356,3 +357,26 @@ def test_tid_is_url_encoded(api: respx.MockRouter, client: PocketAlert) -> None:
 def test_empty_tid_is_rejected(client: PocketAlert) -> None:
     with pytest.raises(ValueError, match="tid"):
         client.messages.get("")
+
+
+@pytest.mark.parametrize("tid", [".", ".."])
+def test_dot_segment_tid_is_rejected(api: respx.MockRouter, client: PocketAlert, tid: str) -> None:
+    with pytest.raises(ValueError, match="tid"):
+        client.messages.get(tid)
+
+
+@pytest.mark.parametrize("tid", ["bulk", "bulk/"])
+def test_delete_refuses_bulk(api: respx.MockRouter, client: PocketAlert, tid: str) -> None:
+    with pytest.raises(ValueError, match="bulk"):
+        client.messages.delete(tid)
+
+    assert not api.calls
+
+
+async def test_async_delete_refuses_bulk(
+    api: respx.MockRouter, async_client: AsyncPocketAlert
+) -> None:
+    with pytest.raises(ValueError, match="bulk"):
+        await async_client.messages.delete("bulk")
+
+    assert not api.calls

@@ -446,7 +446,7 @@ bash scripts/contract-test.sh   # Prism mock of spec/openapi.json on PORT (defau
 **Release.** Update `__version__` in `src/pocketalert/_version.py` and [CHANGELOG.md](https://github.com/PocketAlert/pocketalert-python/blob/main/CHANGELOG.md), merge to `main`, then push a matching tag:
 
 ```bash
-git tag v0.1.0 && git push origin v0.1.0
+git tag v0.1.1 && git push origin v0.1.1
 ```
 
 The release workflow checks that the tag matches the version, runs the tests, publishes to PyPI and creates the GitHub release.

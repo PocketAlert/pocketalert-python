@@ -77,6 +77,9 @@ def _query(values: Mapping[str, str | int | None]) -> dict[str, str | int]:
 def _path(template: str, tid: str) -> str:
     if not isinstance(tid, str) or not tid:
         raise ValueError(f"tid must be a non-empty string, got {tid!r}")
+    # URL normalization drops dot segments, so such a tid would address the whole collection.
+    if tid in (".", ".."):
+        raise ValueError(f"invalid tid: {tid!r}")
     return template.format(tid=quote(tid, safe=""))
 
 
@@ -162,7 +165,12 @@ def get_message(tid: str, *, timeout: Timeout | None) -> APIRequest[Message]:
 
 
 def delete_message(tid: str, *, timeout: Timeout | None) -> APIRequest[None]:
-    return APIRequest("DELETE", _path("/v1/messages/{tid}", tid), ignore_body, timeout=timeout)
+    path = _path("/v1/messages/{tid}", tid)
+    # DELETE /v1/messages/bulk deletes every message on the account, and the server redirects
+    # the same path with a slash at the end to it.
+    if any(part.strip() == "bulk" for part in tid.split("/")):
+        raise ValueError("'bulk' is not a message tid")
+    return APIRequest("DELETE", path, ignore_body, timeout=timeout)
 
 
 def mark_message_read(tid: str, *, timeout: Timeout | None) -> APIRequest[None]:

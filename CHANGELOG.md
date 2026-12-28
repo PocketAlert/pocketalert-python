@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-28
+
+### Security
+
+- `messages.delete("bulk")` is refused before any request. It reached `DELETE /v1/messages/bulk`, which
+  deletes every message on the account. Ids that are `.` or `..` are refused as well.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added
@@ -30,4 +37,5 @@ All notable changes to this project are documented here. The format follows
   (subclasses of `QuestionError`, carrying `.question`), keeps polling through transient
   errors, and cancels the question on `max_wait`, Ctrl+C or task cancellation.
 
+[0.1.1]: https://github.com/PocketAlert/pocketalert-python/releases/tag/v0.1.1
 [0.1.0]: https://github.com/PocketAlert/pocketalert-python/releases/tag/v0.1.0
